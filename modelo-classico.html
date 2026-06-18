@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<!--
+╔═══════════════════════════════════════════════════════════════════════╗
+║         TEMPLATE DE PÁGINA DE PROJETO — MODELO CLÁSSICO              ║
+║                       CCT — UENP                                      ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Olá, aluno! Este arquivo é o template da página do seu projeto.      ║
+║                                                                       ║
+║  📌 O QUE É ESTE ARQUIVO?                                             ║
+║  Um arquivo HTML é uma página web. Quando você abre ele no            ║
+║  navegador (Chrome, Firefox...), ele vira uma página bonita.          ║
+║  O texto que você está lendo agora é um COMENTÁRIO — ele existe       ║
+║  só para te guiar e NÃO aparece na página.                            ║
+║                                                                       ║
+║  📌 COMO EDITAR?                                                      ║
+║  1. Abra este arquivo no VS Code (ou qualquer editor de texto)        ║
+║  2. Procure os ícones ✏️  — eles marcam onde você deve editar         ║
+║  3. Substitua o texto de exemplo pelo conteúdo real do seu projeto    ║
+║  4. Salve (Ctrl+S) e abra o arquivo no navegador para ver             ║
+║                                                                       ║
+║  📌 REGRAS IMPORTANTES                                                ║
+║  ✅ Você PODE mudar qualquer texto entre as tags                      ║
+║  ✅ Você PODE trocar os links das imagens (atributo src="...")         ║
+║  ❌ Não apague os sinais < > / que formam as tags HTML                ║
+║  ❌ Não apague as chaves { } do CSS                                   ║
+║  ❌ Não mexa nas linhas marcadas com 🚫                               ║
+║                                                                       ║
+║  📌 GLOSSÁRIO RÁPIDO                                                  ║
+║  Tag      → <h1>Título</h1>  (abre e fecha com /)                    ║
+║  Atributo → src="link"  (configuração dentro da tag)                 ║
+║  Classe   → class="nome"  (conecta o elemento ao estilo CSS)          ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+-->
+
+<!-- 🚫 Não altere esta linha — ela informa ao navegador que é um HTML moderno -->
+<html lang="pt-BR">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CABEÇALHO TÉCNICO (HEAD)
+     Esta parte não aparece na página — ela configura o documento.
+     Contém: título da aba, fontes, cores e estilos.
+═══════════════════════════════════════════════════════════════════ -->
+<head>
+
+  <!-- 🚫 Configuração de caracteres — necessária para acentos e ç -->
+  <meta charset="UTF-8" />
+
+  <!-- 🚫 Faz a página funcionar bem no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ✏️ EDITE: Título que aparece na aba do navegador -->
+  <title>InvestUp Web — Projeto de Pesquisa | CCT UENP</title>
+
+  <!-- 🚫 Importa a fonte Inter do Google (mesma fonte do site CCT) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ESTILOS (CSS)
+       CSS é a linguagem que define a aparência da página.
+       Cada bloco "seletor { propriedade: valor; }" define como
+       um elemento vai aparecer visualmente.
+
+       🎨 PARA MUDAR AS CORES DO SITE:
+       Edite as variáveis abaixo (linhas com --nome: valor).
+       Basta trocar o código hexadecimal (#...) pela cor desejada.
+       Dica: use coolors.co para escolher cores bonitas.
+  ═══════════════════════════════════════════════════════════════════ -->
+  <style>
+
+    /* ── Variáveis de cor ──────────────────────────────────────────
+       Pense nas variáveis como "apelidos" para as cores.
+       Se você mudar aqui, muda em todo o site de uma vez.       */
+    :root {
+      --navy:      #0a1628;   /* Azul escuro — fundo do cabeçalho   */
+      --blue:      #2563eb;   /* Azul principal — botões e destaques */
+      --blue-l:    #3b82f6;   /* Azul mais claro — hover e acentos  */
+      --green:     #10b981;   /* Verde — badge de status "ativo"     */
+      --bg:        #f8fafc;   /* Cinza clarinho — fundo das seções  */
+      --white:     #ffffff;   /* Branco puro                         */
+      --text:      #1e293b;   /* Cinza escuro — texto principal      */
+      --text-s:    #475569;   /* Cinza médio — textos secundários    */
+      --muted:     #94a3b8;   /* Cinza claro — textos de apoio       */
+      --border:    #e2e8f0;   /* Cinza muito claro — bordas          */
+      --shadow:    0 4px 24px rgba(0,0,0,.08); /* Sombra suave dos cards */
+    }
+
+    /* ── Reset básico ──────────────────────────────────────────────
+       Remove margens e espaçamentos padrão do navegador.
+       Faz todos os elementos usarem o mesmo modelo de cálculo.    */
+    *, *::before, *::after {
+      box-sizing: border-box;  /* Inclui bordas no tamanho do elemento */
+      margin: 0;               /* Remove margem externa padrão         */
+      padding: 0;              /* Remove margem interna padrão         */
+    }
+
+    /* ── Estilos base do corpo da página ──────────────────────────*/
+    body {
+      font-family: 'Inter', sans-serif;  /* Define a fonte padrão   */
+      color: var(--text);                /* Cor padrão do texto      */
+      background: var(--white);          /* Fundo branco             */
+      line-height: 1.6;                  /* Espaçamento entre linhas */
+    }
+
+    /* ── Imagens responsivas ───────────────────────────────────────
+       Garante que as imagens nunca ultrapassem o tamanho do container */
+    img {
+      max-width: 100%;   /* Largura máxima = tamanho do elemento pai */
+      display: block;    /* Evita espaço extra abaixo das imagens     */
+    }
+
+    /* ── Links ─────────────────────────────────────────────────────*/
+    a {
+      color: var(--blue);
+      text-decoration: none;  /* Remove o sublinhado padrão */
+    }
+    a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════════════════
+       NAVBAR — Barra de navegação no topo
+    ══════════════════════════════════════════════════════════════ */
+    .navbar {
+      background: var(--navy);
+      padding: 16px 32px;
+      display: flex;               /* Coloca os itens em linha       */
+      align-items: center;         /* Centraliza verticalmente        */
+      justify-content: space-between; /* Um item em cada extremidade */
+      position: sticky;            /* Fica fixo ao rolar a página    */
+      top: 0;                      /* Fixo no topo                   */
+      z-index: 100;                /* Fica acima dos outros elementos */
+    }
+
+    .navbar-brand {
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;  /* Espaço entre o logo e o texto */
+    }
+
+    .navbar-brand span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 13px;
+    }
+
+    .navbar-link {
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+      transition: color .2s;  /* Animação suave ao passar o mouse */
+    }
+    .navbar-link:hover { color: var(--white); text-decoration: none; }
+
+    /* ══════════════════════════════════════════════════════════════
+       HERO — Seção principal do topo da página
+       É a primeira coisa que o visitante vê.
+    ══════════════════════════════════════════════════════════════ */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 80px 32px 96px;
+      text-align: center;
+    }
+
+    /* Badge colorida mostrando o tipo do projeto */
+    .hero-badge {
+      display: inline-block;
+      background: rgba(37,99,235,.25);  /* Azul semi-transparente */
+      color: #93c5fd;                   /* Azul claro             */
+      border: 1px solid rgba(59,130,246,.3);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);  /* Tamanho responsivo: menor no celular, maior no desktop */
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,.65);
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* Linha com nome do professor e ano */
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;  /* Quebra linha no celular */
+      font-size: 14px;
+      color: rgba(255,255,255,.55);
+    }
+
+    .hero-meta strong { color: rgba(255,255,255,.85); }
+
+    /* Botão de destaque */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--blue-l);
+      text-decoration: none;
+      transform: translateY(-1px);  /* Sobe levemente ao passar o mouse */
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.35);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.08);
+      text-decoration: none;
+    }
+
+    /* Grupo de botões lado a lado */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTAINER — Centraliza o conteúdo e limita a largura
+    ══════════════════════════════════════════════════════════════ */
+    .container {
+      max-width: 1000px;   /* Largura máxima do conteúdo */
+      margin: 0 auto;      /* Centraliza horizontalmente */
+      padding: 0 24px;     /* Espaço nas laterais        */
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       SEÇÕES — Estrutura comum de cada bloco da página
+    ══════════════════════════════════════════════════════════════ */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--bg);  /* Fundo cinza claro — alterna com branco */
+    }
+
+    /* Rótulo colorido acima do título da seção */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-s);
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       SOBRE — Layout de duas colunas: texto + imagem
+    ══════════════════════════════════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;  /* Duas colunas iguais      */
+      gap: 56px;                        /* Espaço entre as colunas */
+      align-items: center;
+    }
+
+    /* No celular: empilha as colunas uma abaixo da outra */
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--text-s);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* Lista de itens com ícone de check */
+    .check-list {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-s);
+    }
+
+    /* Ícone verde de check antes de cada item */
+    .check-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 2px;
+      flex-shrink: 0;  /* Não deixa o ícone encolher */
+    }
+
+    .about-image {
+      border-radius: 16px;
+      overflow: hidden;             /* Corta as bordas da imagem     */
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;            /* Proporção fixa da imagem      */
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;            /* Preenche o espaço sem distorcer */
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       GALERIA — Grid de fotos do projeto
+    ══════════════════════════════════════════════════════════════ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  /* 3 colunas          */
+      gap: 16px;
+    }
+
+    /* No celular: 2 colunas */
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--border);  /* Fundo cinza enquanto carrega */
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;  /* Animação de zoom ao passar o mouse */
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);  /* Zoom suave */
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       EQUIPE — Cards dos integrantes do projeto
+    ══════════════════════════════════════════════════════════════ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Automático */
+      gap: 24px;
+    }
+
+    .team-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .2s;
+    }
+
+    .team-card:hover { transform: translateY(-4px); }
+
+    /* Avatar (foto redonda) */
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;           /* Deixa a foto redonda         */
+      margin: 0 auto 14px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 3px solid var(--border);
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Avatar com inicial do nome (quando não tem foto) */
+    .team-avatar-letter {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Badge de "Orientador" para o professor */
+    .team-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTATO — Links e formas de entrar em contato
+    ══════════════════════════════════════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: all .2s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       FOOTER — Rodapé da página
+    ══════════════════════════════════════════════════════════════ */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+
+    footer strong { color: rgba(255,255,255,.8); }
+
+    footer a {
+      color: rgba(255,255,255,.6);
+    }
+
+    footer a:hover { color: var(--white); }
+
+  </style>
+</head>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CORPO DA PÁGINA (BODY)
+     Tudo que fica aqui aparece visualmente na página.
+     Siga os comentários ✏️ para preencher o conteúdo do seu projeto.
+═══════════════════════════════════════════════════════════════════ -->
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 NAVBAR — Barra de navegação fixa no topo
+     Mostra o nome do projeto e um link para o site do CCT.
+══════════════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+
+  <div class="navbar-brand">
+    <!-- Ícone do CCT — 🚫 não altere -->
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+    <!-- ✏️ EDITE: Nome abreviado do projeto (aparece no topo da página) -->
+    InvestUp Web
+    <!-- ✏️ EDITE: Tipo do projeto — Pesquisa, Extensão ou Ensino -->
+    <span>· Pesquisa</span>
+  </div>
+
+  <!-- ✏️ EDITE: Link para o site do CCT (deixe como está se não mudar) -->
+  <a href="https://cct-uenp.netlify.app" class="navbar-link" target="_blank">
+    CCT — UENP ↗
+  </a>
+
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 HERO — Apresentação principal do projeto
+     É a primeira coisa que o visitante vê. Coloque o nome do projeto,
+     uma descrição curta e os botões de acesso.
+══════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+
+    <!-- ✏️ EDITE: Tipo do projeto — escolha um: Pesquisa / Extensão / Ensino -->
+    <div class="hero-badge">Projeto de Pesquisa</div>
+
+    <!-- ✏️ EDITE: Nome completo do projeto (título principal) -->
+    <h1>InvestUp Web</h1>
+
+    <!-- ✏️ EDITE: Uma frase curta descrevendo o que o projeto faz (máx. 2 linhas) -->
+    <p class="hero-sub">
+      Plataforma web de educação financeira gamificada com trilhas de aprendizado,
+      quizzes interativos e simulador de investimentos.
+    </p>
+
+    <!-- Linha com professor e ano -->
+    <div class="hero-meta">
+      <!-- ✏️ EDITE: Nome do professor orientador -->
+      <span>Orientador: <strong>Prof. Ítalo Ruy Fernandes</strong></span>
+      <!-- 🚫 Separador visual -->
+      <span style="color:rgba(255,255,255,.2)">|</span>
+      <!-- ✏️ EDITE: Ano do projeto -->
+      <span>2026</span>
+      <!-- 🚫 Separador visual -->
+      <span style="color:rgba(255,255,255,.2)">|</span>
+      <!-- ✏️ EDITE: Instituição — deixe como está -->
+      <span>CCT — UENP</span>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="btn-group">
+
+      <!-- ✏️ EDITE: Link para o projeto em funcionamento (demo, deploy, etc.)
+           Se não tiver link ainda, apague este bloco até o próximo comentário -->
+      <a href="https://link-do-seu-projeto.com" class="btn btn-primary" target="_blank">
+        🚀 Acessar o Projeto
+      </a>
+      <!-- FIM do botão de acesso -->
+
+      <!-- ✏️ EDITE: Link para o repositório no GitHub
+           Se não tiver GitHub, apague este bloco até o próximo comentário -->
+      <a href="https://github.com/seu-usuario/seu-repositorio" class="btn btn-outline" target="_blank">
+        ⌥ Ver no GitHub
+      </a>
+      <!-- FIM do botão GitHub -->
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 SOBRE O PROJETO — Descrição e imagem lado a lado
+     Explique o projeto com mais detalhes. Use 2 a 3 parágrafos.
+══════════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Coluna esquerda: texto -->
+      <div class="about-text">
+
+        <!-- ✏️ EDITE: Rótulo acima do título (pequeno texto azul) -->
+        <div class="section-label">Sobre o Projeto</div>
+
+        <!-- ✏️ EDITE: Título desta seção -->
+        <h2 class="section-title">O que é o InvestUp Web?</h2>
+
+        <!-- ✏️ EDITE: Parágrafo de descrição do projeto
+             Explique: qual problema resolve? Como funciona? Para quem é?
+             Você pode ter mais de um <p>...</p> aqui. -->
+        <p>
+          O InvestUp Web é uma plataforma de educação financeira desenvolvida
+          para tornar o aprendizado sobre investimentos acessível e divertido.
+          Por meio de trilhas de conteúdo progressivas, o usuário avança do
+          básico ao avançado no seu próprio ritmo.
+        </p>
+
+        <p>
+          O projeto nasceu da observação de que a maioria dos jovens brasileiros
+          não tem acesso a educação financeira de qualidade. A solução gamificada
+          usa XP, conquistas e ranking para manter o engajamento.
+        </p>
+
+        <!-- Lista de destaques do projeto -->
+        <!-- ✏️ EDITE: Cada <li> é um item da lista. Adicione ou remova à vontade. -->
+        <ul class="check-list">
+          <li>Trilhas de aprendizado progressivas com quizzes</li>
+          <li>Simulador de carteira de investimentos</li>
+          <li>Sistema de gamificação com XP e conquistas</li>
+          <li>Controle financeiro pessoal integrado</li>
+        </ul>
+
+      </div>
+
+      <!-- Coluna direita: imagem -->
+      <div class="about-image">
+        <!--
+          ✏️ EDITE: Troque o link dentro de src="" pela foto do seu projeto.
+
+          OPÇÃO 1 — Usar uma foto da internet:
+            src="https://link-da-sua-imagem.com/foto.jpg"
+
+          OPÇÃO 2 — Usar uma foto do seu computador:
+            1. Coloque a foto na mesma pasta deste arquivo HTML
+            2. Use: src="nome-da-foto.jpg"
+
+          O texto em alt="" descreve a imagem para leitores de tela.
+          ✏️ EDITE: Troque pelo que a imagem mostra.
+        -->
+        <img
+          src="https://picsum.photos/seed/investup-sobre/800/600"
+          alt="Tela do sistema InvestUp Web mostrando a trilha de aprendizado"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 GALERIA — Fotos e screenshots do projeto
+     Mostre prints da interface, fotos de apresentações, etc.
+
+     💡 Dica: Use 3 ou 6 fotos para que o grid fique equilibrado.
+══════════════════════════════════════════════════════════════════ -->
+<section class="section section-alt">
+  <div class="container">
+
+    <div class="section-label">Galeria</div>
+    <!-- ✏️ EDITE: Título desta seção -->
+    <h2 class="section-title">Imagens do Projeto</h2>
+
+    <div class="gallery-grid">
+
+      <!-- ══════════════════════════════════════════════════════════
+           ✏️ COMO ADICIONAR FOTOS:
+
+           Cada bloco abaixo é uma foto. Para adicionar mais fotos,
+           copie um bloco inteiro (de <div class="gallery-item"> até </div>)
+           e cole abaixo, trocando o link da imagem.
+
+           Para remover uma foto, apague o bloco todo.
+      ══════════════════════════════════════════════════════════════ -->
+
+      <!-- Foto 1 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal1/600/450" alt="Tela de login do sistema" />
+      </div>
+
+      <!-- Foto 2 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal2/600/450" alt="Trilha de aprendizado" />
+      </div>
+
+      <!-- Foto 3 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal3/600/450" alt="Dashboard de investimentos" />
+      </div>
+
+      <!-- Foto 4 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal4/600/450" alt="Quiz interativo" />
+      </div>
+
+      <!-- Foto 5 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal5/600/450" alt="Ranking e gamificação" />
+      </div>
+
+      <!-- Foto 6 -->
+      <div class="gallery-item">
+        <!-- ✏️ EDITE: Troque o src="" pelo link da sua foto -->
+        <img src="https://picsum.photos/seed/gal6/600/450" alt="Perfil do usuário" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 EQUIPE — Integrantes do projeto
+     Apresente o professor orientador e os bolsistas.
+══════════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-label">Equipe</div>
+    <!-- ✏️ EDITE: Título desta seção -->
+    <h2 class="section-title">Quem faz o projeto</h2>
+
+    <div class="team-grid">
+
+      <!-- ══ CARD DO PROFESSOR ══════════════════════════════════════
+           Se tiver foto do professor, use o bloco com <div class="team-avatar">
+           Se não tiver foto, use o bloco com <div class="team-avatar-letter">
+      ══════════════════════════════════════════════════════════════ -->
+
+      <!-- Professor — COM foto -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <!--
+            ✏️ EDITE: Foto do professor.
+            Se não tiver foto, apague este bloco <div class="team-avatar">...</div>
+            e descomente o bloco "SEM foto" abaixo.
+          -->
+          <img src="https://picsum.photos/seed/prof/200/200" alt="Foto do professor" />
+        </div>
+
+        <!-- ✏️ EDITE: Nome do professor -->
+        <div class="team-name">Prof. Ítalo Ruy Fernandes</div>
+        <!-- ✏️ EDITE: Departamento ou cargo -->
+        <div class="team-role">Departamento de Computação</div>
+        <!-- 🚫 Badge de orientador — não edite -->
+        <span class="team-badge">Orientador</span>
+      </div>
+
+      <!-- ══ CARD DE BOLSISTA ════════════════════════════════════════
+           Copie e cole este bloco para adicionar mais bolsistas.
+           Apague o bloco para remover um bolsista.
+      ══════════════════════════════════════════════════════════════ -->
+
+      <!-- Bolsista 1 — SEM foto (usa inicial do nome) -->
+      <div class="team-card">
+        <!--
+          ✏️ EDITE: Troque a letra "A" pela inicial do nome do bolsista.
+          Se quiser usar foto, apague este bloco e use o bloco COM foto acima.
+        -->
+        <div class="team-avatar-letter">A</div>
+
+        <!-- ✏️ EDITE: Nome do bolsista -->
+        <div class="team-name">Ana Lima</div>
+        <!-- ✏️ EDITE: Curso do bolsista -->
+        <div class="team-role">Ciência da Computação — 4º ano</div>
+      </div>
+
+      <!-- Bolsista 2 -->
+      <div class="team-card">
+        <!-- ✏️ EDITE: Inicial do nome -->
+        <div class="team-avatar-letter">C</div>
+        <!-- ✏️ EDITE: Nome e curso -->
+        <div class="team-name">Carlos Eduardo Mendes</div>
+        <div class="team-role">Ciência da Computação — 3º ano</div>
+      </div>
+
+      <!--
+        ✏️ Para adicionar mais bolsistas, copie o bloco abaixo e cole aqui:
+
+        <div class="team-card">
+          <div class="team-avatar-letter">X</div>
+          <div class="team-name">Nome do Bolsista</div>
+          <div class="team-role">Curso — Xº ano</div>
+        </div>
+      -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 CONTATO E LINKS — Como acessar e entrar em contato
+══════════════════════════════════════════════════════════════════ -->
+<section class="section section-alt">
+  <div class="container">
+
+    <div class="section-label">Contato</div>
+    <!-- ✏️ EDITE: Título desta seção -->
+    <h2 class="section-title">Acesso e Contato</h2>
+    <!-- ✏️ EDITE: Subtítulo (opcional) -->
+    <p class="section-desc">
+      Acesse o projeto, veja o código-fonte ou entre em contato com a equipe.
+    </p>
+
+    <div class="contact-grid">
+
+      <!-- ══ CARD DE LINK ════════════════════════════════════════════
+           Cada card é um link. Copie e cole para adicionar mais.
+           O atributo href="" é o link de destino.
+           O atributo target="_blank" abre em nova aba.
+      ══════════════════════════════════════════════════════════════ -->
+
+      <!-- Link para o projeto rodando online -->
+      <!-- ✏️ EDITE: Troque o href="" pelo link real do seu projeto.
+           Se não tiver, apague este card todo. -->
+      <a href="https://link-do-seu-projeto.com" class="contact-card" target="_blank">
+        <div class="contact-icon">🚀</div>
+        <div>
+          <div class="contact-label">Projeto Online</div>
+          <!-- ✏️ EDITE: Texto exibido no card -->
+          <div class="contact-value">link-do-seu-projeto.com</div>
+        </div>
+      </a>
+
+      <!-- Link para o GitHub -->
+      <!-- ✏️ EDITE: Troque o href="" pelo link do repositório no GitHub -->
+      <a href="https://github.com/seu-usuario/repositorio" class="contact-card" target="_blank">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">Código-Fonte</div>
+          <!-- ✏️ EDITE: Troque pelo nome do repositório -->
+          <div class="contact-value">github.com/seu-usuario/repo</div>
+        </div>
+      </a>
+
+      <!-- E-mail de contato -->
+      <!-- ✏️ EDITE: Troque o href="mailto:..." pelo e-mail real.
+           O "mailto:" faz o navegador abrir o aplicativo de e-mail. -->
+      <a href="mailto:professor@uenp.edu.br" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">E-mail</div>
+          <!-- ✏️ EDITE: E-mail do professor ou do grupo -->
+          <div class="contact-value">professor@uenp.edu.br</div>
+        </div>
+      </a>
+
+      <!-- Relatório ou Artigo (OPCIONAL)
+           ✏️ EDITE: Se tiver um artigo ou relatório, coloque o link aqui.
+           Se não tiver, apague este card. -->
+      <a href="https://link-do-relatorio.pdf" class="contact-card" target="_blank">
+        <div class="contact-icon">📄</div>
+        <div>
+          <div class="contact-label">Relatório / Artigo</div>
+          <div class="contact-value">Ver documento</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     🔷 FOOTER — Rodapé
+     🚫 Não é necessário editar este bloco.
+══════════════════════════════════════════════════════════════════ -->
+<footer>
+  <!-- ✏️ EDITE: Nome do projeto no rodapé -->
+  <strong>InvestUp Web</strong> · Projeto de Pesquisa
+  <br />
+  <a href="https://cct-uenp.netlify.app" target="_blank">CCT — Centro de Ciências Tecnológicas · UENP</a>
+  · Campus Luiz Meneghel · Bandeirantes, PR
+</footer>
+
+</body>
+</html>
